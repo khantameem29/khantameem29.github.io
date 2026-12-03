@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
-import { LuMail, LuSend, LuArrowUpRight, LuCheck, LuLoaderCircle } from 'react-icons/lu'
+import { LuMail, LuSend, LuArrowUpRight, LuCheck, LuCopy } from 'react-icons/lu'
 import { profile } from '../data/portfolio'
 import { ext } from './links'
 import { Reveal, Section } from './ui'
@@ -11,48 +11,16 @@ const channels = [
   { Icon: FaGithub, label: 'GitHub', value: 'khantameem29', href: profile.github, external: true },
 ]
 
-const field =
-  'w-full rounded-lg border border-line bg-ink/70 px-4 py-3 text-sm text-head placeholder:text-muted/70 outline-none transition-colors focus:border-sky/70 focus:ring-2 focus:ring-primary/30'
-
-// FormSubmit delivers form posts to this inbox; no account needed (one-time activation by email).
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`
-
-type Status = 'idle' | 'sending' | 'sent' | 'error'
-
 export default function Contact() {
-  const [status, setStatus] = useState<Status>('idle')
+  const [copied, setCopied] = useState(false)
 
-  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const form = e.currentTarget
-    const f = new FormData(form)
-    const name = String(f.get('name') ?? '').trim()
-    const email = String(f.get('email') ?? '').trim()
-    const subject = String(f.get('subject') ?? '').trim() || `Portfolio enquiry from ${name}`
-    const message = String(f.get('message') ?? '').trim()
-    setStatus('sending')
+  const copyEmail = async () => {
     try {
-      const res = await fetch(FORM_ENDPOINT, {
-        // never leave a visitor stuck on "Sending…" if the service hangs
-        signal: AbortSignal.timeout(45000),
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          _subject: `Portfolio: ${subject}`,
-          _replyto: email,
-          _template: 'table',
-          _honey: String(f.get('_honey') ?? ''), // spam trap: real people leave it empty
-        }),
-      })
-      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean }
-      if (!res.ok || String(data.success) !== 'true') throw new Error('not delivered')
-      form.reset()
-      setStatus('sent')
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
     } catch {
-      setStatus('error')
+      window.prompt("Copy my email address:", profile.email)
     }
   }
 
@@ -89,60 +57,32 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={100}>
-          <form onSubmit={onSubmit} className="rounded-2xl border border-line bg-card/80 p-6 backdrop-blur sm:p-8">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-medium text-muted">Name</span>
-                <input name="name" required autoComplete="name" placeholder="Your name" className={field} />
-              </label>
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-medium text-muted">Email</span>
-                <input name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={field} />
-              </label>
-            </div>
-            <label className="mt-4 block">
-              <span className="mb-1.5 block text-xs font-medium text-muted">Subject</span>
-              <input name="subject" placeholder="Role, project or question" className={field} />
-            </label>
-            <label className="mt-4 block">
-              <span className="mb-1.5 block text-xs font-medium text-muted">Message</span>
-              <textarea name="message" required rows={5} placeholder="Tell me a bit about it…" className={`${field} resize-y`} />
-            </label>
-            {/* spam trap, hidden from people */}
-            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-            <button
-              type="submit"
-              disabled={status === 'sending'}
-              className="btn-glow mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-[#1d4ed8] disabled:cursor-wait disabled:opacity-70 sm:w-auto"
-            >
-              {status === 'sending' ? (
-                <>
-                  <LuLoaderCircle className="h-4 w-4 animate-spin" /> Sending…
-                </>
-              ) : (
-                <>
-                  <LuSend className="h-4 w-4" /> Send Message
-                </>
-              )}
-            </button>
-            <p className="mt-4 text-xs text-muted" aria-live="polite">
-              {status === 'sent' ? (
-                <span className="inline-flex items-center gap-1.5 text-emerald-400">
-                  <LuCheck className="h-3.5 w-3.5" /> Thanks! Your message has been sent. I'll get back to you soon.
-                </span>
-              ) : status === 'error' ? (
-                <span className="text-red-400">
-                  Sorry, the message couldn't be sent. Please email me directly at{' '}
-                  <a href={`mailto:${profile.email}`} className="font-semibold text-sky underline">
-                    {profile.email}
-                  </a>
-                  .
-                </span>
-              ) : (
-                'Your message goes straight to my inbox.'
-              )}
+          <div className="flex h-full flex-col justify-center rounded-2xl border border-line bg-card/80 p-6 backdrop-blur sm:p-8">
+            <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-sky">
+              <LuMail className="h-6 w-6" />
+            </span>
+            <h3 className="mt-5 font-display text-xl font-semibold text-head sm:text-2xl">Have an opportunity or a project in mind?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-body">
+              Send me an email with a few lines about the role or idea. I read every message and reply as soon as I can.
             </p>
-          </form>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={`mailto:${profile.email}?subject=${encodeURIComponent("Hello from your portfolio")}`}
+                className="btn-glow inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-[#1d4ed8] sm:w-auto"
+              >
+                <LuSend className="h-4 w-4" /> Email me
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-ink/40 px-5 py-3 text-sm font-semibold text-head transition-colors hover:border-sky/60 hover:text-sky sm:w-auto"
+              >
+                {copied ? <LuCheck className="h-4 w-4 text-emerald-400" /> : <LuCopy className="h-4 w-4" />}
+                {copied ? "Copied!" : "Copy address"}
+              </button>
+            </div>
+            <p className="mt-4 text-xs text-muted" aria-live="polite">{profile.email}</p>
+          </div>
         </Reveal>
       </div>
     </Section>
