@@ -34,7 +34,7 @@ export default function Contact() {
     try {
       const res = await fetch(FORM_ENDPOINT, {
         // never leave a visitor stuck on "Sending…" if the service hangs
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(45000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
