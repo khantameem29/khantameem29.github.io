@@ -131,19 +131,19 @@ export const projects: Project[] = [
     visual: 'kanban',
     image: '/images/projects/collabx.webp',
     github: 'https://github.com/khantameem29/Collabxx',
-    live: 'https://frontend-iota-liart-82.vercel.app',
+    live: '/collabxx/',
   },
   {
     title: 'Finora',
-    tagline: 'AI-powered finance habit tracker',
+    tagline: 'Finance habit tracker',
     description:
-      'A fintech application that helps users track spending, build saving discipline and predict savings, backed by its own REST API.',
-    highlights: ['Financial health dashboard with cash-flow charts', 'AI spending insights, savings predictions and overspending alerts', 'Habit streaks, smart budgeting and goal tracking'],
+      'A fintech application that helps users track spending and build saving discipline, with a health score, spending personality and personalised tips from its own REST API.',
+    highlights: ['Financial health score, cash-flow charts and a spending heat map', 'Spending personality, personalised tips and over-budget alerts', 'Habit streaks, budgets, savings goals and bank CSV import'],
     tech: ['React', 'Node.js', 'Express', 'REST API', 'JWT', 'Recharts'],
     visual: 'finance',
     image: '/images/projects/finora.webp',
     github: 'https://github.com/khantameem29/finora',
-    live: 'https://finora-app.netlify.app',
+    live: '/finora/',
   },
 ]
 

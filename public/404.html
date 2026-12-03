@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages serves this page for any unknown path. Deep links into the
+      // live demos (e.g. /collabxx/projects/123) are handed back to the app,
+      // which restores the path; anything else goes to the portfolio home page.
+      (function (l) {
+        var m = l.pathname.match(/^\/(collabxx|finora)(\/.*)?$/i);
+        if (m) l.replace('/' + m[1].toLowerCase() + '/?__p=' + encodeURIComponent((m[2] || '/') + l.search) + l.hash);
+        else l.replace('/');
+      })(window.location);
+    </script>
+  </head>
+  <body></body>
+</html>
