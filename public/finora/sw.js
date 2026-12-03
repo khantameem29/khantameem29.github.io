@@ -1236,7 +1236,7 @@
       init_define_PRECACHE();
       init_process();
       var FILES = define_PRECACHE_default;
-      var CACHE = `demo-${"d2e88139ffbc"}`;
+      var CACHE = `demo-${"fcbfd9ac60dd"}`;
       function offline2(base) {
         const urls = FILES.map((f) => `${base}/${f}`);
         const shell = `${base}/index.html`;

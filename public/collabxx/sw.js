@@ -1846,7 +1846,7 @@ ${error ? `<div class="err">${esc(error)}</div>` : ""}
       init_define_PRECACHE();
       init_process();
       var FILES = define_PRECACHE_default;
-      var CACHE = `demo-${"f4ff7a456539"}`;
+      var CACHE = `demo-${"f6e2def71284"}`;
       function offline2(base) {
         const urls = FILES.map((f) => `${base}/${f}`);
         const shell = `${base}/index.html`;
