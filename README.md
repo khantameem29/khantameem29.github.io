@@ -1,6 +1,6 @@
 # Tameem Khan — Developer Portfolio
 
-Personal portfolio of **Tameem Khan**, Software Engineer · Backend Developer · AI/ML Enthusiast.
+Personal portfolio of **Tameem Khan**, AI Engineer · Software Engineer.
 
 **Live:** https://khantameem29.github.io
 

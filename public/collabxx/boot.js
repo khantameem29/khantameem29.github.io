@@ -3,7 +3,7 @@
 (function () {
   var BASE = '/collabxx';
   var APP = 'collabxx';
-  var ENTRY = 'index-DdslljvI.js';
+  var ENTRY = 'index-DdslljvI-v2.js';
   window.__APP_BASE__ = BASE;
 
   // Keep this app's saved login separate from other apps on the same site.

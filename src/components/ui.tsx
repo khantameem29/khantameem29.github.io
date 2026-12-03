@@ -83,5 +83,3 @@ export function Badge({ children }: { children: ReactNode }) {
     </span>
   )
 }
-
-export const ext = { target: '_blank', rel: 'noopener noreferrer' } as const

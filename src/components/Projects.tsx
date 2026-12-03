@@ -2,7 +2,8 @@ import { FaGithub } from 'react-icons/fa6'
 import { LuArrowUpRight, LuCheck } from 'react-icons/lu'
 import { projects, showcaseUrl, type Project } from '../data/portfolio'
 import ProjectVisual from './ProjectVisual'
-import { Badge, Reveal, Section, ext } from './ui'
+import { ext } from './links'
+import { Badge, Reveal, Section } from './ui'
 
 function ProjectCard({ p, index }: { p: Project; index: number }) {
   return (
@@ -89,7 +90,7 @@ export default function Projects() {
       eyebrow="Projects"
       title="Featured"
       accent="work"
-      intro="A selection of platforms, APIs and AI applications I've built or contributed to."
+      intro="Full-stack apps I built end to end. Each one has a live demo you can try right now."
     >
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((p, i) => (

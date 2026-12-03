@@ -32,7 +32,7 @@
   var define_PRECACHE_default;
   var init_define_PRECACHE = __esm({
     "<define:__PRECACHE__>"() {
-      define_PRECACHE_default = ["assets/index-DbXv4nin.css", "assets/index-DdslljvI.js", "assets/light-theme.css", "boot.js", "demo-io.js", "icon.png", "index.html", "manifest.webmanifest"];
+      define_PRECACHE_default = ["assets/index-DbXv4nin.css", "assets/index-DdslljvI-v2.js", "assets/light-theme.css", "boot.js", "demo-io.js", "icon.png", "index.html", "manifest.webmanifest"];
     }
   });
 
@@ -1846,7 +1846,7 @@ ${error ? `<div class="err">${esc(error)}</div>` : ""}
       init_define_PRECACHE();
       init_process();
       var FILES = define_PRECACHE_default;
-      var CACHE = `demo-${"a712febecc9f"}`;
+      var CACHE = `demo-${"d0c8e3c9b752"}`;
       function offline2(base) {
         const urls = FILES.map((f) => `${base}/${f}`);
         const shell = `${base}/index.html`;

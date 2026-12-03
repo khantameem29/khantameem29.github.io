@@ -1,6 +1,8 @@
 import { LuArrowUpRight, LuAward, LuBriefcase } from 'react-icons/lu'
 import { experience } from '../data/portfolio'
-import { Badge, Reveal, Section, ext } from './ui'
+import ArchitectureDiagram from './ArchitectureDiagram'
+import { ext } from './links'
+import { Badge, Reveal, Section } from './ui'
 
 export default function Experience() {
   return (
@@ -46,6 +48,7 @@ export default function Experience() {
                     <Badge key={t}>{t}</Badge>
                   ))}
                 </div>
+                {e.showArchitecture && <ArchitectureDiagram />}
               </div>
             </Reveal>
           </li>

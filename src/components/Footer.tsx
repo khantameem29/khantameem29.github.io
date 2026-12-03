@@ -1,14 +1,16 @@
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import { LuMail, LuArrowUp } from 'react-icons/lu'
 import { profile } from '../data/portfolio'
-import { ext } from './ui'
+import { ext } from './links'
+
+const year = new Date().getFullYear()
 
 export default function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 py-8 sm:flex-row sm:px-8">
         <p className="text-sm text-muted">
-          © {new Date().getFullYear()} <span className="text-body">Tameem Khan</span>. Built with React, TypeScript & Tailwind.
+          © {year}<span className="text-body">Tameem Khan</span>. Built with React, TypeScript & Tailwind.
         </p>
         <div className="flex items-center gap-2">
           {[

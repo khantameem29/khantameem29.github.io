@@ -2,34 +2,38 @@ import { useEffect, useState } from 'react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import { LuArrowDown, LuArrowUpRight, LuDownload, LuMail } from 'react-icons/lu'
 import { profile } from '../data/portfolio'
-import { Button, ext } from './ui'
+import { ext } from './links'
+import { Button } from './ui'
 
 function useTypewriter(words: string[], typeMs = 70, holdMs = 1800) {
   const [text, setText] = useState('')
   const [i, setI] = useState(0)
   const [deleting, setDeleting] = useState(false)
+  const [reduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
     const word = words[i % words.length]
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setText(word)
+    if (reduced) {
+      // no typing animation: show each word whole and switch after a pause
       const t = setTimeout(() => setI((n) => n + 1), holdMs + 800)
       return () => clearTimeout(t)
     }
     let t: ReturnType<typeof setTimeout>
     if (!deleting && text === word) t = setTimeout(() => setDeleting(true), holdMs)
-    else if (deleting && text === '') {
-      setDeleting(false)
-      setI((n) => n + 1)
-    } else
+    else if (deleting && text === '')
+      t = setTimeout(() => {
+        setDeleting(false)
+        setI((n) => n + 1)
+      }, typeMs * 4)
+    else
       t = setTimeout(
         () => setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + 1)),
         deleting ? typeMs / 2 : typeMs,
       )
     return () => clearTimeout(t)
-  }, [text, deleting, i, words, typeMs, holdMs])
+  }, [text, deleting, i, words, typeMs, holdMs, reduced])
 
-  return text
+  return reduced ? words[i % words.length] : text
 }
 
 export default function Hero() {
@@ -57,7 +61,7 @@ export default function Hero() {
           <div className={enter(0)}>
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-3.5 py-1.5 text-xs font-medium text-body backdrop-blur">
               <span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" />
-              Open to software engineering roles
+              Open to AI and software engineering roles
             </span>
           </div>
 
@@ -68,11 +72,6 @@ export default function Hero() {
           <p className={`mt-5 h-8 font-mono text-lg text-body sm:text-xl ${enter(200)}`} aria-label={profile.roles.join(', ')}>
             <span className="text-primary">&gt;</span> <span aria-hidden>{typed}</span>
             <span className="caret" aria-hidden />
-          </p>
-
-          <p className={`mt-3 text-sm font-medium tracking-wide text-muted ${enter(300)}`}>
-            Software Engineer <span className="text-line">|</span> Backend Developer <span className="text-line">|</span>{' '}
-            AI/ML Enthusiast
           </p>
 
           <p className={`mt-6 max-w-xl text-base leading-relaxed text-body sm:text-lg ${enter(300)}`}>{profile.intro}</p>
