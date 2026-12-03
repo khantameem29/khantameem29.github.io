@@ -1,6 +1,6 @@
 import { FaGithub } from 'react-icons/fa6'
 import { LuArrowUpRight, LuCheck } from 'react-icons/lu'
-import { projects, type Project } from '../data/portfolio'
+import { projects, showcaseUrl, type Project } from '../data/portfolio'
 import ProjectVisual from './ProjectVisual'
 import { Badge, Reveal, Section, ext } from './ui'
 
@@ -98,6 +98,15 @@ export default function Projects() {
           </Reveal>
         ))}
       </div>
+      <Reveal>
+        <p className="mt-8 text-center text-sm text-muted">
+          Want a quick tour?{' '}
+          <a href={showcaseUrl} {...ext} className="inline-flex items-center gap-1 font-semibold text-sky hover:underline">
+            See the project walkthrough <LuArrowUpRight className="h-4 w-4" />
+          </a>{' '}
+          (screenshots of both apps, also works offline).
+        </p>
+      </Reveal>
     </Section>
   )
 }

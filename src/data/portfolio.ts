@@ -117,14 +117,17 @@ export type Project = {
   note?: string
 }
 
+/** A single self-contained page walking through the projects with screenshots. */
+export const showcaseUrl = 'https://khantameem29.github.io/project-showcase/'
+
 export const projects: Project[] = [
   {
     title: 'CollabX',
     tagline: 'Student project collaboration hub',
     description:
       'A full-stack collaboration platform that connects people and keeps team projects in one place: create projects, manage tasks and collaborate with teammates in real time.',
-    highlights: ['Drag-and-drop Kanban with priorities, assignees and due dates', 'Real-time chat with typing indicators via Socket.io', 'JWT auth with owner/member roles and file sharing'],
-    tech: ['React', 'Vite', 'Node.js', 'Socket.io', 'JWT', 'Vercel'],
+    highlights: ['Drag-and-drop Kanban with priorities, assignees and due dates', 'Real-time chat with typing indicators via Socket.io', 'Hackathons with team submissions, judge scoring and a live leaderboard'],
+    tech: ['React', 'Vite', 'Node.js', 'Express', 'Socket.io', 'JWT'],
     visual: 'kanban',
     image: '/images/projects/collabx.webp',
     github: 'https://github.com/khantameem29/Collabxx',
@@ -136,9 +139,10 @@ export const projects: Project[] = [
     description:
       'A fintech application that helps users track spending, build saving discipline and predict savings, backed by its own REST API.',
     highlights: ['Financial health dashboard with cash-flow charts', 'AI spending insights, savings predictions and overspending alerts', 'Habit streaks, smart budgeting and goal tracking'],
-    tech: ['REST API', 'Backend', 'Netlify'],
+    tech: ['React', 'Node.js', 'Express', 'REST API', 'JWT', 'Recharts'],
     visual: 'finance',
     image: '/images/projects/finora.webp',
+    github: 'https://github.com/khantameem29/finora',
     live: 'https://finora-app.netlify.app',
   },
 ]
