@@ -28,9 +28,18 @@
     mod
   ));
 
+  // <define:__PRECACHE__>
+  var define_PRECACHE_default;
+  var init_define_PRECACHE = __esm({
+    "<define:__PRECACHE__>"() {
+      define_PRECACHE_default = ["assets/index-CCw4m_Oo.css", "assets/index-CWGgP7SZ.js", "boot.js", "icon.png", "index.html", "manifest.webmanifest"];
+    }
+  });
+
   // demo/shims/node-lite.js
   var require_node_lite = __commonJS({
     "demo/shims/node-lite.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       var path = {
         sep: "/",
@@ -71,6 +80,7 @@
   // demo/shims/fs.js
   var require_fs = __commonJS({
     "demo/shims/fs.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       var files = /* @__PURE__ */ new Map();
       var dirty = /* @__PURE__ */ new Set();
@@ -183,6 +193,7 @@
   // demo/shims/express.js
   var require_express = __commonJS({
     "demo/shims/express.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       function compile(path) {
         const keys = [];
@@ -276,6 +287,7 @@
   // demo/shims/path.js
   var require_path = __commonJS({
     "demo/shims/path.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       module.exports = require_node_lite().path;
     }
@@ -284,6 +296,7 @@
   // demo/shims/crypto.js
   var require_crypto = __commonJS({
     "demo/shims/crypto.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       module.exports = require_node_lite().crypto;
     }
@@ -292,6 +305,7 @@
   // server/db.js
   var require_db = __commonJS({
     "server/db.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       var fs2 = require_fs();
       var path = require_path();
@@ -366,6 +380,7 @@
   // demo/shims/sha256.js
   var require_sha256 = __commonJS({
     "demo/shims/sha256.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       var K = new Uint32Array([
         1116352408,
@@ -500,6 +515,7 @@
   // demo/shims/security.js
   var require_security = __commonJS({
     "demo/shims/security.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       var fs2 = require_fs();
       var { sha256, hmacSha256 } = require_sha256();
@@ -563,6 +579,7 @@
   // server/insights.js
   var require_insights = __commonJS({
     "server/insights.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       var money = (n) => Math.round(Number(n || 0) * 100) / 100;
       var dayKey = (d) => new Date(d).toISOString().slice(0, 10);
@@ -723,6 +740,7 @@
   // server/api.js
   var require_api = __commonJS({
     "server/api.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       var express2 = require_express();
       var { hashPassword, verifyPassword, signToken, verifyToken } = require_security();
@@ -828,9 +846,9 @@
           }
           list.sort((a, b) => a.date === b.date ? a.created_at < b.created_at ? 1 : -1 : a.date < b.date ? 1 : -1);
           const limit = Math.min(1e3, Math.max(1, parseInt(q.limit, 10) || 20));
-          const page = Math.max(1, parseInt(q.page, 10) || 1);
+          const page2 = Math.max(1, parseInt(q.page, 10) || 1);
           const total = list.length;
-          send(res, { data: list.slice((page - 1) * limit, page * limit).map(withCategory), total, page, limit, totalPages: Math.max(1, Math.ceil(total / limit)) });
+          send(res, { data: list.slice((page2 - 1) * limit, page2 * limit).map(withCategory), total, page: page2, limit, totalPages: Math.max(1, Math.ceil(total / limit)) });
         });
         r.post("/transactions", auth, wrap((req, res) => {
           const { value, error } = txnInput(req.body || {});
@@ -1106,6 +1124,7 @@
   // server/seed.js
   var require_seed = __commonJS({
     "server/seed.js"(exports, module) {
+      init_define_PRECACHE();
       init_process();
       var { hashPassword } = require_security();
       var CATEGORIES = [
@@ -1211,7 +1230,34 @@
     }
   });
 
+  // demo/offline.js
+  var require_offline = __commonJS({
+    "demo/offline.js"(exports, module) {
+      init_define_PRECACHE();
+      init_process();
+      var FILES = define_PRECACHE_default;
+      var CACHE = `demo-${"43b42631fdf2"}`;
+      function offline2(base) {
+        const urls = FILES.map((f) => `${base}/${f}`);
+        const shell = `${base}/index.html`;
+        self.addEventListener("install", (e) => {
+          e.waitUntil(caches.open(CACHE).then((c) => c.addAll(urls)).then(() => self.skipWaiting()));
+        });
+        self.addEventListener("activate", (e) => {
+          e.waitUntil(
+            caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("demo-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+          );
+        });
+        const fromCache2 = async (request) => await caches.match(request, { ignoreSearch: true }) || fetch(request);
+        const page2 = async () => await caches.match(shell) || fetch(shell);
+        return { fromCache: fromCache2, page: page2 };
+      }
+      module.exports = offline2;
+    }
+  });
+
   // demo/sw.js
+  init_define_PRECACHE();
   init_process();
   var fs = require_fs();
   var express = require_express();
@@ -1220,9 +1266,11 @@
   var createApi = require_api();
   var { runRecurring } = require_api();
   var seed = require_seed();
+  var offline = require_offline();
   var BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
   var COLLECTIONS = ["users", "categories", "transactions", "budgets", "goals", "recurring", "net_worth"];
   var app = null;
+  var { fromCache, page } = offline(BASE);
   async function boot() {
     await fs.__load("finora-demo");
     const db = createDb("/data/db.json", COLLECTIONS);
@@ -1264,25 +1312,14 @@
     fs.__persist();
     return response;
   }
-  async function serveShell(request) {
-    const url = `${BASE}/index.html`;
-    const cache = await caches.open("finora-shell");
-    try {
-      const res = await fetch(url, { cache: "no-cache" });
-      if (res.ok) cache.put(url, res.clone());
-      return res;
-    } catch {
-      return await cache.match(url) || fetch(request);
-    }
-  }
-  self.addEventListener("install", () => self.skipWaiting());
-  self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
   self.addEventListener("fetch", (e) => {
     const url = new URL(e.request.url);
     if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE + "/")) return;
     const p = url.pathname;
     if (p.startsWith(BASE + "/api/")) return e.respondWith(handleApi(e.request, url));
-    if (e.request.mode === "navigate" && !/\.[a-z0-9]+$/i.test(p)) return e.respondWith(serveShell(e.request));
+    if (e.request.method !== "GET" || p === BASE + "/sw.js") return;
+    if (e.request.mode === "navigate" && !/\.[a-z0-9]+$/i.test(p)) return e.respondWith(page());
+    e.respondWith(fromCache(e.request));
   });
   self.addEventListener("message", (e) => {
     const m = e.data || {};

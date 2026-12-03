@@ -1,0 +1,17 @@
+{
+  "name": "Finora",
+  "short_name": "Finora",
+  "start_url": "/finora/",
+  "scope": "/finora/",
+  "display": "standalone",
+  "background_color": "#0A0A12",
+  "theme_color": "#0A0A12",
+  "icons": [
+    {
+      "src": "/finora/icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
