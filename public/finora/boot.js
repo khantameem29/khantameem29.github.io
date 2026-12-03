@@ -3,7 +3,7 @@
 (function () {
   var BASE = '/finora';
   var APP = 'finora';
-  var ENTRY = 'index-CWGgP7SZ.js';
+  var ENTRY = 'index-CWGgP7SZ-theme.js';
   window.__APP_BASE__ = BASE;
 
   // Keep this app's saved login separate from other apps on the same site.
