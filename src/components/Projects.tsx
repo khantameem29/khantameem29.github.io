@@ -90,7 +90,7 @@ export default function Projects() {
       eyebrow="Projects"
       title="Featured"
       accent="work"
-      intro="Full-stack apps I built end to end. Each one has a live demo you can try right now."
+      intro="AI and full-stack apps I built end to end. Each one has a live demo you can try right now."
     >
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((p, i) => (
