@@ -120,6 +120,17 @@ export const showcaseUrl = 'https://khantameem29.github.io/project-showcase/'
 
 export const projects: Project[] = [
   {
+    title: 'AI Career Mentor',
+    tagline: 'RAG-powered career gap analysis',
+    description:
+      'Upload a resume and name any target role: the mentor matches the role with hybrid semantic search, scores the skill gaps and builds a week-by-week learning plan with curated resources.',
+    highlights: ['Hybrid retrieval (embeddings + skill overlap): 86% top-1, 100% top-2 role accuracy on an eval set', 'LangGraph workflow with parallel branches, live progress over Server-Sent Events', 'Live demo runs fully in the browser with transformers.js; resumes never leave the device'],
+    tech: ['Python', 'FastAPI', 'LangGraph', 'LangChain', 'FAISS', 'Gemini', 'Docker'],
+    visual: 'ai',
+    github: 'https://github.com/khantameem29/ai-career-mentor',
+    live: '/ai-career-mentor/',
+  },
+  {
     title: 'Collabxx',
     tagline: 'Student project collaboration hub',
     description:
