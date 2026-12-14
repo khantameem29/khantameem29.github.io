@@ -127,6 +127,7 @@ export const projects: Project[] = [
     highlights: ['Hybrid retrieval (embeddings + skill overlap): 86% top-1, 100% top-2 role accuracy on an eval set', 'LangGraph workflow with parallel branches, live progress over Server-Sent Events', 'Live demo runs fully in the browser with transformers.js; resumes never leave the device'],
     tech: ['Python', 'FastAPI', 'LangGraph', 'LangChain', 'FAISS', 'Gemini', 'Docker'],
     visual: 'ai',
+    image: '/images/projects/ai-career-mentor-app.webp',
     github: 'https://github.com/khantameem29/ai-career-mentor',
     live: '/ai-career-mentor/',
   },
